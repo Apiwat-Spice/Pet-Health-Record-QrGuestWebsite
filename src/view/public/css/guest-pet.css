@@ -642,3 +642,50 @@ body {
     transition: none !important;
   }
 }
+
+.pet-image-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 30px 10px;
+}
+
+.pet-profile-image {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  border: 6px solid #ffffff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.pet-profile-placeholder {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf3f8;
+  border: 6px solid #ffffff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  color: #8eb4d0;
+  font-size: 60px;
+}
+
+@media (max-width: 576px) {
+  .pet-image-area {
+    padding: 24px 20px 8px;
+  }
+
+  .pet-profile-image,
+  .pet-profile-placeholder {
+    width: 140px;
+    height: 140px;
+  }
+
+  .pet-profile-placeholder {
+    font-size: 48px;
+  }
+}

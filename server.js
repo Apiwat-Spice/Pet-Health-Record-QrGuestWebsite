@@ -19,6 +19,7 @@ const PORT = process.env.PORT || 3001;
 if (require.main === module) {
   app.listen(PORT, () => {
     console.log(`Web-Guest running at http://localhost:${PORT}`);
+    console.log(`Example running at http://localhost:${PORT}/guest/pet/PET-4-1792971992-50C3`);
   });
 }
 

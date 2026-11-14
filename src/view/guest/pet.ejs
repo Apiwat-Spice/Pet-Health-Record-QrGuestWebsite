@@ -43,96 +43,122 @@
         </div>
       </div>
 
-      <section class="pet-card">
-        <div class="pet-header">
-          <div class="pet-avatar">
-            <i class="fa-solid fa-paw"></i>
-          </div>
-          <div class="pet-title">
-            <span class="pet-label">
-              <i class="fa-solid fa-heart"></i>
-              PET PROFILE
-            </span>
-            <h2><%= petDisplayName %></h2>
-            <p>ข้อมูลสัตว์เลี้ยงของคุณ</p>
-          </div>
-          <div class="header-paw paw-one"><i class="fa-solid fa-paw"></i></div>
-          <div class="header-paw paw-two"><i class="fa-solid fa-paw"></i></div>
+
+<section class="pet-card">
+  
+  <div class="pet-header">
+    <div class="pet-avatar">
+      <i class="fa-solid fa-paw"></i>
+    </div>
+    <div class="pet-title">
+      <span class="pet-label">
+        <i class="fa-solid fa-heart"></i>
+        PET PROFILE
+      </span>
+      <h2><%= petDisplayName %></h2>
+      <p>ข้อมูลสัตว์เลี้ยงของคุณ</p>
+    </div>
+    <div class="pet-image-area">
+      <% if (pet.pet_image_url) { %>
+        <img
+          src="<%= pet.pet_image_url %>"
+          alt="<%= petDisplayName %>"
+          class="pet-profile-image">
+      <% } else { %>
+        <div class="pet-profile-placeholder">
+          <i class="fa-solid fa-paw"></i>
         </div>
+      <% } %>
+    </div>
+    <div class="header-paw paw-one">
+      <i class="fa-solid fa-paw"></i>
+    </div>
+    <div class="header-paw paw-two">
+      <i class="fa-solid fa-paw"></i>
+    </div>
+  </div>
 
-        <div class="card-content">
-          <div class="section-heading">
-            <div class="section-icon"><i class="fa-solid fa-clipboard-list"></i></div>
-            <div>
-              <h3>รายละเอียดสัตว์เลี้ยง</h3>
-              <p>ตรวจสอบข้อมูลที่เจ้าของอนุญาตให้แสดง</p>
-            </div>
+  <div class="card-content">
+    <div class="section-heading">
+      <div class="section-icon">
+        <i class="fa-solid fa-clipboard-list"></i>
+      </div>
+      <div>
+        <h3>รายละเอียดสัตว์เลี้ยง</h3>
+        <p>ตรวจสอบข้อมูลที่เจ้าของอนุญาตให้แสดง</p>
+      </div>
+    </div>
+
+    <div class="info-list">
+      <% fields.forEach(field => { %>
+        <div class="info-row">
+          <div class="info-content">
+            <span class="info-label"><%= field.label %></span>
+            <% if (field.enabled) { %>
+              <span class="info-value"><%= field.value %></span>
+            <% } else { %>
+              <span class="info-disabled">
+                <i class="fa-solid fa-lock"></i>
+                เจ้าของปิดการแสดงผล
+              </span>
+            <% } %>
           </div>
-
-          <div class="info-list">
-            <% fields.forEach(field => { %>
-              <div class="info-row">
-                <div class="info-content">
-                  <span class="info-label"><%= field.label %></span>
-                  <% if (field.enabled) { %>
-                    <span class="info-value"><%= field.value %></span>
-                  <% } else { %>
-                    <span class="info-disabled">
-                      <i class="fa-solid fa-lock"></i>
-                      เจ้าของปิดการแสดงผล
-                    </span>
-                  <% } %>
-                </div>
-                <span class="status-icon <%= field.enabled ? 'is-enabled' : 'is-disabled' %>"
-                      title="<%= field.enabled ? 'เปิดการแสดงผล' : 'ปิดการแสดงผล' %>">
-                  <i class="fa-solid <%= field.enabled ? 'fa-eye' : 'fa-eye-slash' %>"></i>
-                </span>
-              </div>
-            <% }) %>
-          </div>
-
-          <div class="privacy-note">
-            <i class="fa-solid fa-shield-halved"></i>
-            <span>ข้อมูลที่เจ้าของปิดไว้จะไม่แสดงรายละเอียดแก่บุคคลทั่วไป</span>
-          </div>
-
-          <div class="download-area">
-            <div class="section-heading">
-              <div class="section-icon download-heading-icon">
-                <i class="fa-solid fa-cloud-arrow-down"></i>
-              </div>
-              <div>
-                <h3>ดาวน์โหลดข้อมูล</h3>
-                <p>บันทึกข้อมูลไว้สำหรับใช้งานภายหลัง</p>
-              </div>
-            </div>
-
-            <div class="download-buttons">
-              <a
-                href="/guest/pet/<%= encodeURIComponent(pet.qr_code) %>/download/pdf"
-                class="download-btn pdf-btn">
-                <span class="download-icon"><i class="fa-solid fa-file-pdf"></i></span>
-                <span class="download-text">
-                  <strong>ดาวน์โหลด PDF</strong>
-                  <small>เอกสารสำหรับอ่านและพิมพ์</small>
-                </span>
-                <i class="fa-solid fa-chevron-right download-arrow"></i>
-              </a>
-
-              <a
-                href="/guest/pet/<%= encodeURIComponent(pet.qr_code) %>/download/excel"
-                class="download-btn excel-btn">
-                <span class="download-icon"><i class="fa-solid fa-file-excel"></i></span>
-                <span class="download-text">
-                  <strong>ดาวน์โหลด Excel</strong>
-                  <small>ไฟล์สำหรับจัดเก็บข้อมูล</small>
-                </span>
-                <i class="fa-solid fa-chevron-right download-arrow"></i>
-              </a>
-            </div>
-          </div>
+          <span
+            class="status-icon <%= field.enabled ? 'is-enabled' : 'is-disabled' %>"
+            title="<%= field.enabled ? 'เปิดการแสดงผล' : 'ปิดการแสดงผล' %>">
+            <i class="fa-solid <%= field.enabled ? 'fa-eye' : 'fa-eye-slash' %>"></i>
+          </span>
         </div>
-      </section>
+      <% }) %>
+    </div>
+
+    <div class="privacy-note">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>ข้อมูลที่เจ้าของปิดไว้จะไม่แสดงรายละเอียดแก่บุคคลทั่วไป</span>
+    </div>
+
+    <div class="download-area">
+      <div class="section-heading">
+        <div class="section-icon download-heading-icon">
+          <i class="fa-solid fa-cloud-arrow-down"></i>
+        </div>
+        <div>
+          <h3>ดาวน์โหลดข้อมูล</h3>
+          <p>บันทึกข้อมูลไว้สำหรับใช้งานภายหลัง</p>
+        </div>
+      </div>
+
+      <div class="download-buttons">
+        <a
+          href="/guest/pet/<%= encodeURIComponent(pet.qr_code) %>/download/pdf"
+          class="download-btn pdf-btn">
+          <span class="download-icon">
+            <i class="fa-solid fa-file-pdf"></i>
+          </span>
+          <span class="download-text">
+            <strong>ดาวน์โหลด PDF</strong>
+            <small>เอกสารสำหรับอ่านและพิมพ์</small>
+          </span>
+          <i class="fa-solid fa-chevron-right download-arrow"></i>
+        </a>
+
+        <a
+          href="/guest/pet/<%= encodeURIComponent(pet.qr_code) %>/download/excel"
+          class="download-btn excel-btn">
+          <span class="download-icon">
+            <i class="fa-solid fa-file-excel"></i>
+          </span>
+          <span class="download-text">
+            <strong>ดาวน์โหลด Excel</strong>
+            <small>ไฟล์สำหรับจัดเก็บข้อมูล</small>
+          </span>
+          <i class="fa-solid fa-chevron-right download-arrow"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 
       <p class="page-footer">
         <i class="fa-solid fa-paw"></i>

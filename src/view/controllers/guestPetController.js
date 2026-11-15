@@ -553,7 +553,7 @@ function drawSectionTitle(title, align = 'center', indent = 0) {
     doc.end();
   } catch (error) {
     console.error('Export PDF error:', error.message);
-
+    // Err
     if (!res.headersSent && !res.destroyed) {
       return res.status(500).send('ไม่สามารถดาวน์โหลด PDF ได้');
     }

@@ -19,6 +19,7 @@ if (require.main === module) {
   app.listen(PORT, () => {
     console.log(`Web-Guest running at http://localhost:${PORT}`);
     console.log(`Example running at http://localhost:${PORT}/guest/pet/PET-4-1792971992-50C3`);
+    console.log(`Example running at https://pet-health-record-qr-guest-website.vercel.app/guest/pet/PET-4-1794643827458-NJWI`);
   });
 }
 

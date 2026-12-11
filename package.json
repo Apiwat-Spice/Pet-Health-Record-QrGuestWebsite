@@ -1,6 +1,7 @@
 {
   "name": "qr-guest",
   "version": "1.0.0",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "start": "node server.js"
